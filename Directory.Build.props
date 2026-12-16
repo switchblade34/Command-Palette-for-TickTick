@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <Platforms>x64</Platforms>
+    <Platforms>x64;ARM64</Platforms>
     <Platform Condition="'$(Platform)' == ''">x64</Platform>
     <PlatformTarget>$(Platform)</PlatformTarget>
     <NuGetAuditMode>direct</NuGetAuditMode>

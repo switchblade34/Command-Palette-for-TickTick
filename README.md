@@ -93,7 +93,7 @@ Then run **Reload**. If `Package.appxmanifest` changed (including the version nu
 ## Uninstall
 
 ```powershell
-Get-AppxPackage -Name CommandPaletteForTickTick | Remove-AppxPackage
+Get-AppxPackage -Name MihirGohad.CommandPaletteforTickTick | Remove-AppxPackage
 ```
 
 Uninstalling also removes your settings and focus log. Copy the data folder first if you want to keep them.
@@ -114,7 +114,7 @@ Uninstalling also removes your settings and focus log. Copy the data folder firs
 | Fading black or white | A session is running |
 | Red | One or more sessions have not uploaded. Click to retry |
 
-The data folder is `%LOCALAPPDATA%\Packages\CommandPaletteForTickTick_...\LocalState`. Every saved session is kept there in `focus_log.json` with its sync state and, if it failed, the error. `running.json` holds the session in progress.
+The data folder is `%LOCALAPPDATA%\Packages\MihirGohad.CommandPaletteforTickTick_...\LocalState`. Every saved session is kept there in `focus_log.json` with its sync state and, if it failed, the error. `running.json` holds the session in progress.
 
 The token comes from the settings page and is only sent to `api.ticktick.com`.
 

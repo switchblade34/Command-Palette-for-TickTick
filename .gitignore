@@ -4,3 +4,4 @@ obj/
 .nuget/
 .env
 data/
+AppPackages/

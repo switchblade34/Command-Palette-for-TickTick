@@ -12,15 +12,19 @@
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
     <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
-    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <RuntimeIdentifier Condition="'$(Platform)'=='ARM64'">win-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(Platform)'!='ARM64'">win-x64</RuntimeIdentifier>
 
     <EnableMsixTooling>true</EnableMsixTooling>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
+    <!-- Never package earlier Store builds. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);AppPackages\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="..\..\icons\app_logo.png;..\..\icons\Square*.png;..\..\icons\StoreLogo*.png;..\..\icons\stopwatch*.svg;..\..\icons\pomodoro*.svg;..\..\icons\dot_*.svg;..\..\icons\dot_*.gif;..\..\icons\btn_*.svg"
+    <Content Include="..\..\icons\app_logo.png;..\..\icons\Square*.png;..\..\icons\StoreLogo*.png;..\..\icons\SmallTile*.png;..\..\icons\LargeTile*.png;..\..\icons\Wide310x150Logo*.png;..\..\icons\SplashScreen*.png;..\..\icons\stopwatch*.svg;..\..\icons\pomodoro*.svg;..\..\icons\dot_*.svg;..\..\icons\dot_*.gif;..\..\icons\btn_*.svg"
              Link="Assets\%(Filename)%(Extension)"
              CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
@@ -48,7 +52,8 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <PublishSingleFile>true</PublishSingleFile>
+    <!-- Single-file publish would leave the dlls out of the MSIX. -->
+    <PublishSingleFile>false</PublishSingleFile>
     <IsAotCompatible>true</IsAotCompatible>
     <CsWinRTAotOptimizerEnabled>true</CsWinRTAotOptimizerEnabled>
     <CsWinRTAotWarningLevel>2</CsWinRTAotWarningLevel>
@@ -64,5 +69,7 @@
 
   <PropertyGroup Condition="'$(Configuration)'!='Debug'">
     <PublishTrimmed>true</PublishTrimmed>
+    <!-- Ship the .NET runtime in the package, so users do not need to install it. -->
+    <SelfContained>true</SelfContained>
   </PropertyGroup>
 </Project>
