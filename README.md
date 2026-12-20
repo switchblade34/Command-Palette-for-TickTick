@@ -2,7 +2,7 @@
 
 A [PowerToys Command Palette](https://learn.microsoft.com/windows/powertoys/command-palette/overview) extension for TickTick: a focus timer and capture shortcuts in the Dock, and the same actions as commands you can type into Command Palette.
 
-Version 1.0.0.0. See [CHANGELOG.md](CHANGELOG.md).
+Version 1.1.1.0. See [CHANGELOG.md](CHANGELOG.md).
 
 Copyright (C) 2026 Mihir Gohad. Free software under the [GNU GPL v3](LICENSE): you may use and modify it, but you must keep the copyright notice and share your changes under the same licence.
 
@@ -19,6 +19,7 @@ From left to right:
 | Dot | Sync status. Click to retry |
 | Quick note | Opens quick add with your chosen list selected (`Inbox` by default). Right-click it to pick another list |
 | Sticky note | Opens a new TickTick sticky note (sends Shift+Alt+S) |
+| Brain dump | Same as quick note, but saves to its own list (`Inbox` by default). Right-click it to pick another list |
 
 It follows the Windows light and dark theme.
 
@@ -32,6 +33,7 @@ The same actions can be typed into Command Palette:
 - Quick add
 - Add note
 - Open sticky note
+- Brain dump
 - Sync focus sessions
 
 ## Requirements
@@ -78,6 +80,10 @@ The token is stored in `settings.json` in the data folder and is only sent to `a
 The quick note button opens TickTick's quick add and types `^<list name>` plus Enter to pick the list. It starts on `Inbox`.
 
 To change the list, right-click the button. The menu shows Inbox first, then your TickTick lists in alphabetical order. They are loaded when the extension starts; choose **Refresh lists** after adding or renaming one. The list you pick is saved. Emoji in a list name are left out of what gets typed. You can also pick it from the **Quick note list** drop-down on the settings page, where **Refresh lists** saves the form and reloads it.
+
+## Brain dump list
+
+The brain dump button works like the quick note button but saves to its own list, `Inbox` by default. Right-click it to pick a list, or use the **Brain dump list** drop-down on the settings page.
 
 ## Update
 
@@ -137,7 +143,7 @@ src\CommandPaletteForTickTick\
   Storage\   session log and settings page
   Sync\      TickTick upload and lists, token and data folder
   Input\     keyboard shortcuts and clipboard
-icons\       icons used by the band
+icons\       app logo (PNG sizes and SVG) and the button icons
 ```
 
 ## Versioning
@@ -153,6 +159,6 @@ For a release, update `<Version>` in `CommandPaletteForTickTick.csproj`, `Versio
 
 ## Icon credits
 
-The stopwatch, quick add, quick note and sticky note icons come from Microsoft's [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT licensed), with colours and cropping changed. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The app logo is original.
+The stopwatch, quick add, quick note, sticky note and brain dump icons come from Microsoft's [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT licensed), with colours and cropping changed. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The app logo is original artwork made for this project.
 
 Command Palette for TickTick is an independent project. It is not affiliated with, endorsed by or sponsored by TickTick or Appest Limited. "TickTick" is their trademark.

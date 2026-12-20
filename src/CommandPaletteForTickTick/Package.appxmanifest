@@ -11,7 +11,7 @@
   <Identity
     Name="MihirGohad.CommandPaletteforTickTick"
     Publisher="CN=1CF9BF87-790D-4ECC-9D59-5475032C4B4F"
-    Version="1.0.0.0" />
+    Version="1.1.1.0" />
 
   <Properties>
     <DisplayName>Command Palette for TickTick</DisplayName>

@@ -2,7 +2,7 @@
 
 ## Fluent UI System Icons
 
-The stopwatch, quick add, quick note and sticky note icons in `icons\` are based on icons from
+The stopwatch, quick add, quick note, sticky note and brain dump icons in `icons\` are based on icons from
 [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) by Microsoft, with colours and cropping changed.
 
 ```

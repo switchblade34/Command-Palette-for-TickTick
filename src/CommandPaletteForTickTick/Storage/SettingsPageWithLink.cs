@@ -54,27 +54,8 @@ internal sealed partial class SettingsPageWithLink : ContentPage, ICommandSettin
                 Input("token", settings.Token, "Paste your token"),
                 new JsonObject { ["type"] = "Action.OpenUrl", ["title"] = "Get token", ["url"] = TokenPage });
 
-            var choices = new JsonArray();
-            foreach (var name in TickTickLists.Choices(settings.NoteList))
-            {
-                choices.Add((JsonNode)new JsonObject { ["title"] = name, ["value"] = name });
-            }
-
-            var listRow = Row(
-                new JsonObject
-                {
-                    ["type"] = "Input.ChoiceSet",
-                    ["id"] = "notelist",
-                    ["style"] = "compact",
-                    ["value"] = settings.NoteList,
-                    ["choices"] = choices,
-                },
-                new JsonObject
-                {
-                    ["type"] = "Action.Submit",
-                    ["title"] = "Refresh lists",
-                    ["data"] = new JsonObject { ["action"] = "refresh" },
-                });
+            var listRow = ListRow("notelist", settings.NoteList);
+            var brainRow = ListRow("brainlist", settings.BrainList);
 
             var timer = settings.Timer;
 
@@ -89,6 +70,9 @@ internal sealed partial class SettingsPageWithLink : ContentPage, ICommandSettin
                     Header("Quick note list"),
                     Text("The list the quick note button saves to. You can also right-click the button to pick one."),
                     listRow,
+                    Header("Brain dump list"),
+                    Text("The list the brain dump button saves to. You can also right-click the button to pick one."),
+                    brainRow,
                     Header("Pomodoro Options"),
                     NumberRow("pomo", "Pomo duration", timer.PomoMinutes, TimerOptions.MaxPomoMinutes, "mins"),
                     NumberRow("shortbreak", "Short break duration", timer.ShortBreakMinutes, TimerOptions.MaxShortBreakMinutes, "mins"),
@@ -102,12 +86,38 @@ internal sealed partial class SettingsPageWithLink : ContentPage, ICommandSettin
         {
             using var json = JsonDocument.Parse(inputs);
             AppSettings.Instance.Save(
-                Read(json, "token"), Read(json, "notelist"),
+                Read(json, "token"), Read(json, "notelist"), Read(json, "brainlist"),
                 Read(json, "pomo"), Read(json, "shortbreak"), Read(json, "longbreak"), Read(json, "perlongbreak"));
             Load(); // show the values as saved
             // Saving also reloads the lists, so "Refresh lists" only needs a different message.
             var message = data.Contains("refresh", StringComparison.Ordinal) ? "Refreshing lists" : "Saved";
             return CommandResult.ShowToast(new ToastArgs { Message = message, Result = CommandResult.KeepOpen() });
+        }
+
+        // A drop-down of the lists with a refresh button at the end of the line.
+        private static JsonObject ListRow(string id, string chosen)
+        {
+            var choices = new JsonArray();
+            foreach (var name in TickTickLists.Choices(chosen))
+            {
+                choices.Add((JsonNode)new JsonObject { ["title"] = name, ["value"] = name });
+            }
+
+            return Row(
+                new JsonObject
+                {
+                    ["type"] = "Input.ChoiceSet",
+                    ["id"] = id,
+                    ["style"] = "compact",
+                    ["value"] = chosen,
+                    ["choices"] = choices,
+                },
+                new JsonObject
+                {
+                    ["type"] = "Action.Submit",
+                    ["title"] = "Refresh lists",
+                    ["data"] = new JsonObject { ["action"] = "refresh" },
+                });
         }
 
         private static string Read(JsonDocument json, string name) =>

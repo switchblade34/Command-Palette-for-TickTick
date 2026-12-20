@@ -5,7 +5,7 @@
     <!-- The exe and process name. Package.appxmanifest names the exe too. -->
     <AssemblyName>CommandPaletteForTickTick</AssemblyName>
     <!-- v.x.y.z: major, feature update or polish, bug fix, always 0 (Microsoft Store). Keep the same as Package.appxmanifest. -->
-    <Version>1.0.0.0</Version>
+    <Version>1.1.1.0</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
 
     <WindowsSdkPackageVersion>10.0.26100.68-preview</WindowsSdkPackageVersion>

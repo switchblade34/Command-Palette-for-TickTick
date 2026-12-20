@@ -21,6 +21,8 @@ internal sealed class AppSettings : JsonSettingsManager
     private readonly TextSetting _token = new("commandpaletteforticktick.token", "TickTick API token", "TickTick API token", string.Empty);
     private readonly TextSetting _noteList = new("commandpaletteforticktick.notelist", "Quick note list", "Quick note list", DefaultList);
 
+    private readonly TextSetting _brainList = new("commandpaletteforticktick.brainlist", "Brain dump list", "Brain dump list", DefaultList);
+
     private readonly TextSetting _pomo = Number("pomo", "Pomo duration", TimerOptions.Default.PomoMinutes);
     private readonly TextSetting _shortBreak = Number("shortbreak", "Short break duration", TimerOptions.Default.ShortBreakMinutes);
     private readonly TextSetting _longBreak = Number("longbreak", "Long break duration", TimerOptions.Default.LongBreakMinutes);
@@ -33,6 +35,7 @@ internal sealed class AppSettings : JsonSettingsManager
 
         Settings.Add(_token);
         Settings.Add(_noteList);
+        Settings.Add(_brainList);
         Settings.Add(_pomo);
         Settings.Add(_shortBreak);
         Settings.Add(_longBreak);
@@ -57,6 +60,16 @@ internal sealed class AppSettings : JsonSettingsManager
         }
     }
 
+    /// <summary>Never empty: falls back to Inbox.</summary>
+    public string BrainList
+    {
+        get
+        {
+            var value = _brainList.Value?.Trim();
+            return string.IsNullOrEmpty(value) ? DefaultList : value;
+        }
+    }
+
     /// <summary>Anything missing or out of range falls back to the default or the limit.</summary>
     public TimerOptions Timer => new(
         Value(_pomo.Value, TimerOptions.Default.PomoMinutes, TimerOptions.MaxPomoMinutes),
@@ -70,10 +83,17 @@ internal sealed class AppSettings : JsonSettingsManager
         SaveSettings();
     }
 
-    public void Save(string token, string noteList, string pomo, string shortBreak, string longBreak, string perLongBreak)
+    public void SetBrainList(string name)
+    {
+        _brainList.Value = name;
+        SaveSettings();
+    }
+
+    public void Save(string token, string noteList, string brainList, string pomo, string shortBreak, string longBreak, string perLongBreak)
     {
         _token.Value = token.Trim();
         _noteList.Value = noteList.Trim();
+        _brainList.Value = brainList.Trim();
         _pomo.Value = pomo;
         _shortBreak.Value = shortBreak;
         _longBreak.Value = longBreak;

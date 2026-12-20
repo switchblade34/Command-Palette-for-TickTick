@@ -26,6 +26,8 @@ internal sealed partial class FocusBand
         Command("quicknote", "Add note", "btn_quick_note",
             () => AfterClose(() => _ = Hotkeys.QuickNoteAsync(AppSettings.Instance.NoteList))),
         Command("sticky", "Open sticky note", "btn_sticky_note", () => AfterClose(Hotkeys.StickyNote)),
+        Command("braindump", "Brain dump", "btn_brain_dump",
+            () => AfterClose(() => _ = Hotkeys.QuickNoteAsync(AppSettings.Instance.BrainList))),
         Command("sync", "Sync focus sessions", "dot_green", ForceSync),
     ];
 

@@ -51,6 +51,7 @@ internal sealed partial class FocusBand : IDisposable
     private readonly ListItem _pomodoro;
     private readonly ListItem _dot;
     private readonly ListItem _quickNote;
+    private readonly ListItem _brainDump;
 
     private readonly IconInfo _greenDot = Themed("dot_green_light", "dot_green_dark");
     private readonly IconInfo _redDot = Themed("dot_red_light", "dot_red_dark");
@@ -64,7 +65,8 @@ internal sealed partial class FocusBand : IDisposable
     private TimerOptions _options = TimerOptions.Default; // fixed for the length of a session
     private int _blinkLeft;
     private readonly object _menuGate = new();
-    private string? _menuShown;
+    private string? _noteMenuShown;
+    private string? _brainMenuShown;
 
     public FocusBand()
     {
@@ -85,6 +87,11 @@ internal sealed partial class FocusBand : IDisposable
         _quickNote = Button("quicknote", "quick_note", () =>
         {
             _ = Hotkeys.QuickNoteAsync(AppSettings.Instance.NoteList);
+            return CommandResult.KeepOpen();
+        });
+        _brainDump = Button("braindump", "brain_dump", () =>
+        {
+            _ = Hotkeys.QuickNoteAsync(AppSettings.Instance.BrainList);
             return CommandResult.KeepOpen();
         });
         _stopwatch = new ListItem(new ActionCommand("stopwatch", () => SetMode(FocusMode.Stopwatch)));
@@ -108,10 +115,11 @@ internal sealed partial class FocusBand : IDisposable
                 Hotkeys.StickyNote();
                 return CommandResult.KeepOpen();
             }),
+            _brainDump,
         ];
 
-        BuildNoteMenu();
-        TickTickLists.Changed += BuildNoteMenu;
+        BuildMenus();
+        TickTickLists.Changed += BuildMenus;
         AppSettings.Instance.Saved += () => _ = TickTickLists.RefreshAsync();
         _ = RefreshListsAsync(FirstListLoad);
 
@@ -274,48 +282,54 @@ internal sealed partial class FocusBand : IDisposable
         await TickTickLists.RefreshAsync().ConfigureAwait(false);
     }
 
-    private void BuildNoteMenu()
+    private void BuildMenus()
+    {
+        var settings = AppSettings.Instance;
+        BuildMenu(_quickNote, "notelist", "Quick note list", settings.NoteList, settings.SetNoteList, ref _noteMenuShown);
+        BuildMenu(_brainDump, "braindump", "Brain dump list", settings.BrainList, settings.SetBrainList, ref _brainMenuShown);
+    }
+
+    /// <summary>The right-click menu of a button that saves to a list: Inbox, then A to Z, then Refresh.</summary>
+    private void BuildMenu(ListItem button, string id, string label, string chosen, Action<string> choose, ref string? menuShown)
     {
         lock (_menuGate)
         {
-            var chosen = AppSettings.Instance.NoteList;
-
             var names = TickTickLists.Choices(chosen);
 
             // Only replace the menu when something changed, so an open one is left alone.
             var refresh = TickTickLists.Failed ? "Could not load lists. Retry" : "Refresh lists";
             var shown = string.Join('\n', [refresh, chosen, .. names]);
-            if (shown == _menuShown)
+            if (shown == menuShown)
             {
                 return;
             }
 
-            _menuShown = shown;
+            menuShown = shown;
             var menu = new IContextItem[names.Length + 1];
             for (var i = 0; i < names.Length; i++)
             {
-                menu[i] = PickList(names[i], chosen);
+                menu[i] = PickList(names[i], chosen, id, label, choose);
             }
 
-            var command = new ActionCommand("notelist.refresh", () =>
+            var command = new ActionCommand(id + ".refresh", () =>
             {
                 _ = TickTickLists.RefreshAsync();
                 return Toast("Refreshing lists");
             }) { Name = refresh };
             menu[names.Length] = new CommandContextItem(command) { Title = refresh };
 
-            _quickNote.MoreCommands = menu;
+            button.MoreCommands = menu;
         }
     }
 
-    private CommandContextItem PickList(string name, string chosen)
+    private CommandContextItem PickList(string name, string chosen, string id, string label, Action<string> choose)
     {
         var title = name.Equals(chosen, StringComparison.OrdinalIgnoreCase) ? $"\u2713  {name}" : name;
-        var command = new ActionCommand("notelist.pick." + name, () =>
+        var command = new ActionCommand(id + ".pick." + name, () =>
         {
-            AppSettings.Instance.SetNoteList(name);
-            BuildNoteMenu();
-            return Toast($"Quick note list: {name}");
+            choose(name);
+            BuildMenus();
+            return Toast($"{label}: {name}");
         }) { Name = title };
         return new CommandContextItem(command) { Title = title };
     }
