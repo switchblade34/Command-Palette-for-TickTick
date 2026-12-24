@@ -2,6 +2,8 @@
 
 A [PowerToys Command Palette](https://learn.microsoft.com/windows/powertoys/command-palette/overview) extension for TickTick: a focus timer and capture shortcuts in the Dock, and the same actions as commands you can type into Command Palette.
 
+**[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9N83VLH46JHB)**
+
 Version 1.1.1.0. See [CHANGELOG.md](CHANGELOG.md).
 
 Copyright (C) 2026 Mihir Gohad. Free software under the [GNU GPL v3](LICENSE): you may use and modify it, but you must keep the copyright notice and share your changes under the same licence.
@@ -39,14 +41,24 @@ The same actions can be typed into Command Palette:
 ## Requirements
 
 - Windows 11 with PowerToys, with Command Palette and its Dock turned on
-- To build: .NET 10 SDK, Visual Studio 2026 (.NET desktop and WinUI workloads) and the Windows 11 SDK 10.0.26100
-- Developer Mode turned on (Windows Settings), so the unsigned package can be registered
+- To build from source: .NET 10 SDK, Visual Studio 2026 (.NET desktop and WinUI workloads) and the Windows 11 SDK 10.0.26100
+- To build from source: Developer Mode turned on (Windows Settings), so the unsigned package can be registered
 - The TickTick desktop app, running, with the global shortcuts Shift+Alt+A (quick add) and Shift+Alt+S (sticky note)
 - A TickTick API token, to upload focus sessions and load your lists (see **Connect your TickTick account**)
 
 ## Install
 
-For now you build it yourself. Download or clone this repository, then run these in PowerShell from its root folder.
+### From the Microsoft Store
+
+1. Install [Command Palette for TickTick](https://apps.microsoft.com/detail/9N83VLH46JHB). To open it straight in the Store app, run `start ms-windows-store://pdp/?productid=9N83VLH46JHB`.
+2. In Command Palette run **Reload**, then edit the Dock and add **Focus Bar for TickTick** (the centre section suits it).
+3. Connect your account (see **Connect your TickTick account**).
+
+The Store keeps it up to date.
+
+### From source
+
+Download or clone this repository, then run these in PowerShell from its root folder. Uninstall the Store version first, as both use the same package name.
 
 1. Build:
 
@@ -85,7 +97,7 @@ To change the list, right-click the button. The menu shows Inbox first, then you
 
 The brain dump button works like the quick note button but saves to its own list, `Inbox` by default. Right-click it to pick a list, or use the **Brain dump list** drop-down on the settings page.
 
-## Update
+## Update a source build
 
 Command Palette keeps the running extension's files locked, so stop it before building.
 
